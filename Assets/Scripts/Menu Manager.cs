@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
@@ -5,18 +6,23 @@ using UnityEngine.SceneManagement;
 public class Menu_Manager : MonoBehaviour
 {
     public static Menu_Manager Instance;
-    public bool 
+
+    [SerializeField] private TMP_Text volumeLabel;
+    public bool isMuted;
+    public float selectedVolume = 1;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        if(Instance != null)
+        if (Instance != null)
         {
             Destroy(gameObject);
             return;
         }
         Instance = this;
     }
-    
+
     public void LoadScene(int sceneIndex)
     {
         SceneManager.LoadScene(sceneIndex);
@@ -25,20 +31,26 @@ public class Menu_Manager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
-    public void ToggleMute (bool mute)
+    public void ToggleMute(bool mute)
     {
-        AudioListener.volume = mute ? 0 : 1;
-
         isMuted = mute;
+        AudioListener.volume = mute ? 0 : selectedVolume;
+
+
     }
 
-    public void SetVolume (float desiredVolume)
+    public void SetVolume(float desiredVolume)
     {
-        if (isMuted) return;
-        AudioListener.volume = desiredVolume;
-        ProbeVolumeTextureMemoryBudget.text = $"Volume: {{ desiredVolume * 100).ToString("F0")}%";
+        selectedVolume = Mathf.Clamp01(desiredVolume);
+
+        AudioListener.volume = isMuted ? 0f: selectedVolume;
+
+        if (volumeLabel != null)
+        {
+            volumeLabel.text = $"Volume: {selectedVolume * 100f:F0}%";
+        }
     }
 }

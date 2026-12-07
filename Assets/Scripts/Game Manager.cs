@@ -9,6 +9,7 @@ public class Game_Manager : MonoBehaviour
 
     private bool gameHasEnded = false;
 
+    [SerializeField] private int nextLevelIndex = -1;
     public void CompleteLevel()
     {
         if (gameHasEnded)
@@ -17,8 +18,8 @@ public class Game_Manager : MonoBehaviour
         }
 
         gameHasEnded = true;
-        levelCompleteUI.SetActive(true);
         StopGameplay();
+        CircuitResultMenu.Open(7, nextLevelIndex, true);
     }
 
     public void GameOver()
@@ -29,9 +30,10 @@ public class Game_Manager : MonoBehaviour
         }
 
         gameHasEnded = true;
-        gameOverUI.SetActive(true);
         StopGameplay();
+        CircuitResultMenu.Open(8, -1, false);
     }
+
 
     void StopGameplay()
     {

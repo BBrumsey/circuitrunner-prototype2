@@ -5,6 +5,8 @@ public class WaypointMovement : MonoBehaviour
     public Transform[] waypoints;
     public float moveSpeed = 4f;
 
+    [SerializeField] private AudioSource ridingAudio;
+
     private int currentWaypoint = 0;
     private int targetWaypoint = 0;
 
@@ -14,6 +16,30 @@ public class WaypointMovement : MonoBehaviour
     }
 
     void Update()
+    {
+        Vector3 positionBeforeMove = transform.position;
+
+        UpdateMovement();
+
+        if (ridingAudio == null)
+        {
+            return;
+        }
+
+        bool isRiding = Time.timeScale > 0f
+            && transform.position != positionBeforeMove;
+
+        if (isRiding && !ridingAudio.isPlaying)
+        {
+            ridingAudio.Play();
+        }
+        else if (!isRiding && ridingAudio.isPlaying)
+        {
+            ridingAudio.Stop();
+        }
+    }
+
+    void UpdateMovement()
     {
         if (waypoints.Length == 0)
         {
@@ -68,7 +94,7 @@ public class WaypointMovement : MonoBehaviour
             }
         }
 
-        transform.position = Vector2.MoveTowards(
+        transform.position = Vector3.MoveTowards(
             transform.position,
             waypoints[targetWaypoint].position,
             moveSpeed * Time.deltaTime
@@ -85,8 +111,7 @@ public class WaypointMovement : MonoBehaviour
 
     bool DirectionMatches(int waypointIndex, Vector2 input)
     {
-        if (waypointIndex < 0 ||
-            waypointIndex >= waypoints.Length)
+        if (waypointIndex < 0 || waypointIndex >= waypoints.Length)
         {
             return false;
         }
@@ -106,6 +131,14 @@ public class WaypointMovement : MonoBehaviour
         if (waypoints.Length > 0)
         {
             transform.position = waypoints[0].position;
+        }
+    }
+
+    void OnDisable()
+    {
+        if (ridingAudio != null)
+        {
+            ridingAudio.Stop();
         }
     }
 }
