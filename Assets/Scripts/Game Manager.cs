@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -6,6 +7,10 @@ public class Game_Manager : MonoBehaviour
     public GameObject levelCompleteUI;
     public GameObject gameOverUI;
     public GameTimer gameTimer;
+
+    [Header("Destruction Effect")]
+    public ParticleSystem destructionEffect;
+    public float destructionDelay = 1.2f;
 
     private bool gameHasEnded = false;
 
@@ -31,9 +36,41 @@ public class Game_Manager : MonoBehaviour
 
         gameHasEnded = true;
         StopGameplay();
-        CircuitResultMenu.Open(8, -1, false);
+
+        StartCoroutine(DestructionSequence());
     }
 
+    private IEnumerator DestructionSequence()
+    {
+        PlayerLives player =
+            FindFirstObjectByType<PlayerLives>();
+
+        if (player != null)
+        {
+            Vector3 effectPosition = player.transform.position;
+
+            if (player.playerSprite != null)
+            {
+                effectPosition = player.playerSprite.bounds.center;
+                player.playerSprite.enabled = false;
+            }
+
+            if (destructionEffect != null)
+            {
+                ParticleSystem effect = Instantiate(
+                    destructionEffect,
+                    effectPosition,
+                    Quaternion.identity
+                );
+
+                effect.Play();
+
+                yield return new WaitForSecondsRealtime(destructionDelay);
+            }
+        }
+
+        CircuitResultMenu.Open(8, -1, false);
+    }
 
     void StopGameplay()
     {

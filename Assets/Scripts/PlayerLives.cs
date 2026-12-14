@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -5,13 +6,28 @@ public class PlayerLives : MonoBehaviour
 {
     public TMP_Text livesText;
     public int lives = 3;
+    public int maxLives = 3;
 
+    [Header("Damage Feedback")]
+    public SpriteRenderer playerSprite;
+    public Color damageColor = Color.red;
+    public float flashDuration = 0.15f;
+    public int flashCount = 3;
+
+    private Coroutine damageRoutine;
+    private Color originalColor;
     private WaypointMovement movement;
     private bool gameEnded;
 
     void Start()
     {
         movement = GetComponent<WaypointMovement>();
+
+        if (playerSprite != null)
+        {
+            originalColor = playerSprite.color;
+        }
+
         UpdateLivesText();
     }
 
@@ -33,6 +49,7 @@ public class PlayerLives : MonoBehaviour
         lives = Mathf.Max(0, lives - 1);
         UpdateLivesText();
 
+        // Game Over
         if (lives == 0)
         {
             gameEnded = true;
@@ -48,10 +65,51 @@ public class PlayerLives : MonoBehaviour
             return;
         }
 
+        // Reset player position
         if (movement != null)
         {
             movement.ResetToStart();
         }
+
+        // Play damage feedback
+        if (playerSprite != null)
+        {
+            if (damageRoutine != null)
+            {
+                StopCoroutine(damageRoutine);
+            }
+
+            damageRoutine = StartCoroutine(DamageFlash());
+        }
+    }
+
+    private IEnumerator DamageFlash()
+    {
+        for (int i = 0; i < flashCount; i++)
+        {
+            playerSprite.color = damageColor;
+
+            yield return new WaitForSeconds(flashDuration);
+
+            playerSprite.color = originalColor;
+
+            yield return new WaitForSeconds(flashDuration);
+        }
+
+        damageRoutine = null;
+    }
+
+    public bool AddLife()
+    {
+        if (gameEnded || lives >= maxLives)
+        {
+            return false;
+        }
+
+        lives++;
+        UpdateLivesText();
+
+        return true;
     }
 
     public void StopLives()
