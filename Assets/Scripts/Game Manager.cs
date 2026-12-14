@@ -12,9 +12,11 @@ public class Game_Manager : MonoBehaviour
     public ParticleSystem destructionEffect;
     public float destructionDelay = 1.2f;
 
+    [SerializeField] private AudioClip destructionSound;
     private bool gameHasEnded = false;
 
     [SerializeField] private int nextLevelIndex = -1;
+ 
     public void CompleteLevel()
     {
         if (gameHasEnded)
@@ -24,7 +26,7 @@ public class Game_Manager : MonoBehaviour
 
         gameHasEnded = true;
         StopGameplay();
-        CircuitResultMenu.Open(7, nextLevelIndex, true);
+        CircuitResultMenu.Open(4, nextLevelIndex, true);
     }
 
     public void GameOver()
@@ -49,6 +51,8 @@ public class Game_Manager : MonoBehaviour
         {
             Vector3 effectPosition = player.transform.position;
 
+            player.PlaySFX(destructionSound);
+
             if (player.playerSprite != null)
             {
                 effectPosition = player.playerSprite.bounds.center;
@@ -69,7 +73,7 @@ public class Game_Manager : MonoBehaviour
             }
         }
 
-        CircuitResultMenu.Open(8, -1, false);
+        CircuitResultMenu.Open(5, -1, false);
     }
 
     void StopGameplay()

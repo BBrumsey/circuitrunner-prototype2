@@ -16,19 +16,19 @@ EditorBuildSettings:
     guid: e03efd945c067374fa5dc3fb782669ae
   - enabled: 1
     path: Assets/Scenes/Level 1 - 2.unity
-    guid: 5d267c8e2a4ea244daba9d90edd58238
+    guid: 3c259cb7d6ba6b2498f55829499aef13
   - enabled: 1
     path: Assets/Scenes/Level 1 - 3.unity
-    guid: 0fc120d5f9c7b814dbf3f0403d1c69ab
-  - enabled: 1
+    guid: e6e72b7a090cf3046acbbe13e6fea58e
+  - enabled: 0
     path: Assets/Scenes/Level 1 - 4.unity
-    guid: b08b8f48650992b44aba7fe5868c59ab
-  - enabled: 1
+    guid: da1312f5a25a56c429bfd63a1e8cabe7
+  - enabled: 0
     path: Assets/Scenes/Level 1 - 5.unity
-    guid: 3df630c5e5e9c34448cdfa2dca8967cf
-  - enabled: 1
+    guid: 1ab5266c543cf6a40bc80bba19d8f709
+  - enabled: 0
     path: Assets/Scenes/Level 1 - 6.unity
-    guid: 644848dd5b50d2545982115447ecbc67
+    guid: 86400730cfdc622478b9114e5a031afb
   - enabled: 1
     path: Assets/Scenes/Victory Scene.unity
     guid: fda96877243ea2347bfb5018bf1c2dd1

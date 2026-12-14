@@ -9,6 +9,7 @@ public class WaypointMovement : MonoBehaviour
 
     private int currentWaypoint = 0;
     private int targetWaypoint = 0;
+    private int checkpointWaypoint = 0;
 
     void Start()
     {
@@ -132,6 +133,31 @@ public class WaypointMovement : MonoBehaviour
         {
             transform.position = waypoints[0].position;
         }
+    }
+
+    public void SetCheckpoint(int waypointIndex)
+    {
+        if (waypointIndex >= 0 &&
+            waypointIndex < waypoints.Length &&
+            waypointIndex > checkpointWaypoint)
+        {
+            checkpointWaypoint = waypointIndex;
+
+            Debug.Log("Checkpoint activated: " + checkpointWaypoint);
+        }
+    }
+
+    public void RespawnAtCheckpoint()
+    {
+        if (waypoints.Length == 0)
+        {
+            return;
+        }
+
+        currentWaypoint = checkpointWaypoint;
+        targetWaypoint = checkpointWaypoint;
+
+        transform.position = waypoints[checkpointWaypoint].position;
     }
 
     void OnDisable()

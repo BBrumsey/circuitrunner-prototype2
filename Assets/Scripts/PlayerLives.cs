@@ -14,6 +14,10 @@ public class PlayerLives : MonoBehaviour
     public float flashDuration = 0.15f;
     public int flashCount = 3;
 
+    [Header("Damage Audio")]
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip damageSound;
+
     private Coroutine damageRoutine;
     private Color originalColor;
     private WaypointMovement movement;
@@ -49,6 +53,11 @@ public class PlayerLives : MonoBehaviour
         lives = Mathf.Max(0, lives - 1);
         UpdateLivesText();
 
+        if (sfxSource != null && damageSound != null)
+        {
+            sfxSource.PlayOneShot(damageSound);
+        }
+
         // Game Over
         if (lives == 0)
         {
@@ -68,7 +77,7 @@ public class PlayerLives : MonoBehaviour
         // Reset player position
         if (movement != null)
         {
-            movement.ResetToStart();
+            movement.RespawnAtCheckpoint();
         }
 
         // Play damage feedback
@@ -83,6 +92,13 @@ public class PlayerLives : MonoBehaviour
         }
     }
 
+    public void PlaySFX(AudioClip clip)
+    {
+        if (sfxSource != null && clip != null)
+        {
+            sfxSource.PlayOneShot(clip);
+        }
+    }
     private IEnumerator DamageFlash()
     {
         for (int i = 0; i < flashCount; i++)

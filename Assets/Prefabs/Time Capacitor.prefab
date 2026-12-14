@@ -165,3 +165,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeCapacitor
   bonusTime: 10
+  pickupSound: {fileID: 8300000, guid: 1e05314e5fc350a43852d6c515208d0d, type: 3}

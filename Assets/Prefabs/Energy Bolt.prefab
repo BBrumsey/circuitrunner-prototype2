@@ -164,3 +164,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c372f5ae500882442a910d78cf8d5905, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnergyBolt
+  pickupSound: {fileID: 8300000, guid: 078d8a57aae34984491feb7db6d86b45, type: 3}

@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class EnergyBolt : MonoBehaviour
 {
+    [SerializeField] private AudioClip pickupSound;
+
     private bool collected;
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -17,6 +19,9 @@ public class EnergyBolt : MonoBehaviour
         if (playerLives != null && playerLives.AddLife())
         {
             collected = true;
+
+            playerLives.PlaySFX(pickupSound);
+
             Destroy(gameObject);
         }
     }

@@ -410,6 +410,7 @@ MonoBehaviour:
   gameTimer: {fileID: 1017098933}
   destructionEffect: {fileID: 9190676773216902121, guid: 45839c3c3c0ead04090abb24aa48a758, type: 3}
   destructionDelay: 1.2
+  destructionSound: {fileID: 8300000, guid: 41af8334b4f0b714db56fe648f2d6332, type: 3}
   nextLevelIndex: 2
 --- !u!1 &412980653
 GameObject:
